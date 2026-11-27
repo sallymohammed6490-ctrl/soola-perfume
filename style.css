@@ -1,0 +1,761 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: #000000;
+    overflow: hidden;
+    font-family: Georgia, serif;
+}
+
+/* Main Screen */
+
+.intro-screen {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #4a0018 0% , #24000d 35% , #0b0005 70% , #000000 100%) !important;
+;
+}
+
+/* Perfume Container */
+
+.perfume-container {
+    position: relative;
+    top: -100px;
+    width: 520px;
+    height: 700px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 1;
+    transition: transform 0.6s ease;
+}
+
+/* Perfume Bottle */
+
+.perfume-bottle {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: normal;
+    filter: none;
+    transition: transform 0.7s ease, filter 0.7s ease ;
+}
+
+/* SOOLA CINEMATIC INTRO */
+
+.intro-screen {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #000000;
+}
+
+/* Burgundy spotlight */
+.intro-screen::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(105, 0, 28, 0.32) 0%,
+        rgba(65, 0, 18, 0.16) 40%,
+        transparent 72%  );
+    filter: blur(35px);
+    z-index: 0;
+    animation: burgundyGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes burgundyGlow {
+    from {
+        transform: scale(0.85);
+        opacity: 0.55;
+    }
+    to {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+}
+
+/* Elegant bottle entrance */
+.perfume-bottle {
+    animation: bottleReveal 1.8s ease-out both;
+}
+
+@keyframes bottleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+        filter: brightness(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: brightness(1);
+    }
+}
+
+/* Soft golden reflection */
+.perfume-container:hover .perfume-bottle {
+    filter:
+        drop-shadow(0 0 40px rgba(180, 0, 40, 1));
+
+    transform: scale(1.035);
+}
+
+/* Hover Effect */
+
+.perfume-container:hover {
+    transform: scale(1.04);
+}
+
+.perfume-container:hover .perfume-bottle {
+    filter: 
+    drop-shadow(0 0 12px rgba(220,0,45,0.8))
+    drop-shadow(0 0 30px rgba(190,0,40,0.7))
+    drop-shadow(0 0 65px rgba(130,0,30,0.55))
+    brightness(1.12);
+}
+
+/* Mobile Screen */
+
+@media (max-width: 600px) {
+    .perfume-container {
+        width: 360px;
+        height: 540px;
+    }
+}
+
+  /* SOOLA HOME PAGE */
+
+.home-page {
+    background: #050505;
+    color: #f5eee5;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.site-header {
+    min-height: 90px;
+    padding: 20px 8%;
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(190, 150, 85, 0.18);
+    background: #050505;
+}
+
+.logo {
+    color: #E8C477 !important;
+    font-family: 'Garamond', serif;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #8c152d;
+}
+
+.main-nav {
+    display: flex;
+    gap: 35px;
+}
+
+.main-nav a {
+    color: #ddd2c4;
+    font-size: 12px;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: #c9a46a;
+}
+
+.header-shop {
+    color: #c9a46a;
+    border: 1px solid #a17b43;
+    padding: 12px 22px;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.hero-section {
+    min-height: 680px;
+    padding: 60px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    background:
+        radial-gradient(
+            ellipse at 75% 50%,
+            rgba(100, 0, 25, 0.18),
+            transparent 48%
+        ),
+        #050505;
+}
+
+.hero-content {
+    max-width: 520px;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: #b68c55;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(65px, 8vw, 105px);
+    line-height: 0.9;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.hero-content h1 span {
+    color: #9c1d39;
+}
+
+.hero-description {
+    color: #aaa09a;
+    font-size: 13px;
+    line-height: 2;
+    max-width: 360px;
+    margin-bottom: 35px;
+}
+
+.gold-button {
+    display: inline-block;
+    padding: 17px 30px;
+    background: #a47c43;
+    color: #080604;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.gold-button:hover {
+    background: #d2b27b;
+    transform: translateY(-3px);
+}
+
+.hero-visual {
+    width: 48%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-perfume {
+    width: 100%;
+    max-width: 520px;
+    height: 550px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 35px rgba(120, 0, 30, 0.3));
+    transition: 0.5s;
+}
+
+.hero-perfume:hover {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 35px rgba(180, 0, 45, 0.6));
+}
+
+.hero-number {
+    position: absolute;
+    bottom: 30px;
+    left: 9%;
+    color: #70645a;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.collection-section {
+    padding: 110px 8%;
+    background: #0a0808;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.section-heading h2,
+.contact-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 500;
+    letter-spacing: 4px;
+}
+
+.gold-line {
+    display: block;
+    width: 55px;
+    height: 1px;
+    background: #b68c55;
+    margin: 25px auto 0;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.product-card {
+    text-align: center;
+    padding: 25px 20px 35px;
+    background: #100d0d;
+    border: 1px solid rgba(190, 150, 85, 0.12);
+    transition: 0.4s;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(190, 150, 85, 0.5);
+}
+
+.product-image {
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    background: radial-gradient(circle, #241012, #100d0d 70%);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-category {
+    color: #a47c43;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.product-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin: 12px 0;
+}
+
+.product-price {
+    color: #c9a46a;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.add-to-cart {
+    background: transparent;
+    border: 1px solid #a47c43;
+    color: #c9a46a;
+    padding: 12px 22px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-to-cart:hover {
+    background: #a47c43;
+    color: #080604;
+}
+
+.about-section {
+    padding: 120px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    background: #050505;
+}
+
+.about-content {
+    max-width: 550px;
+}
+
+.about-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 65px;
+    line-height: 1;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.about-content > p:last-child {
+    color: #aaa09a;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+.about-decoration {
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(190, 150, 85, 0.4);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #c9a46a;
+}
+
+.about-decoration span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    letter-spacing: 5px;
+}
+
+.about-decoration p {
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.contact-section {
+    padding: 100px 20px;
+    text-align: center;
+    background: #100909;
+}
+
+.contact-section h2 {
+    margin-bottom: 35px;
+}
+
+.site-footer {
+    padding: 45px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(190, 150, 85, 0.2);
+}
+
+.site-footer .logo {
+    font-size: 30px;
+}
+
+.site-footer p {
+    color: #81756b;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+}
+
+.site-footer .copyright {
+    margin-top: 25px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .site-header {
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .logo {
+        font-size: 30px;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .main-nav a {
+        font-size: 10px;
+    }
+
+    .header-shop {
+        padding: 10px 13px;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding: 65px 7% 85px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 70px;
+    }
+
+    .hero-description {
+        margin: 0 auto 30px;
+    }
+
+    .hero-visual {
+        width: 100%;
+        margin-top: 25px;
+    }
+
+    .hero-perfume {
+        height: 390px;
+    }
+
+    .hero-number {
+        left: 0;
+        width: 100%;
+        text-align: center;
+        bottom: 25px;
+    }
+
+    .collection-section {
+        padding: 80px 6%;
+    }
+
+    .section-heading h2,
+    .contact-section h2 {
+        font-size: 36px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+    }
+
+    .about-section {
+        padding: 80px 8%;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-content h2 {
+        font-size: 52px;
+    }
+
+    .about-decoration {
+        width: 240px;
+        height: 240px;
+    }
+}
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cart-button {
+    background: transparent;
+    border: 1px solid #a47c43;
+    color: #c9a46a;
+    padding: 12px 18px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cart-button:hover {
+    background: #a47c43;
+    color: #080604;
+}
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 999;
+    display: none;
+    justify-content: flex-end;
+}
+
+.cart-overlay.active {
+    display: flex;
+}
+
+.cart-panel {
+    width: 400px;
+    max-width: 100%;
+    height: 100%;
+    background: #100d0b;
+    border-left: 1px solid #a47c43;
+    padding: 30px;
+    color: #f5eee5;
+    overflow-y: auto;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #55412b;
+    padding-bottom: 20px;
+}
+
+.cart-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 4px;
+}
+
+#closeCart {
+    background: none;
+    border: none;
+    color: #c9a46a;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.empty-cart {
+    color: #aaa;
+    margin-top: 35px;
+}
+
+.cart-footer {
+    margin-top: 40px;
+    border-top: 1px solid #55412b;
+    padding-top: 20px;
+    color: #c9a46a;
+}
+
+/* SOOLA CHECKOUT PAGE */
+
+.checkout-page {
+    background: #050505;
+    color: #f5eee5;
+    min-height: 100vh;
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.checkout-container {
+    max-width: 1100px;
+    margin: 70px auto;
+    padding: 30px;
+}
+
+.checkout-container h1 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #c9a46a;
+    font-size: 42px;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+.checkout-subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 50px;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 50px;
+}
+
+#checkoutForm,
+.order-summary {
+    background: #100d0b;
+    border: 1px solid #55412b;
+    padding: 30px;
+}
+
+#checkoutForm h2,
+.order-summary h2 {
+    color: #c9a46a;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+#checkoutForm label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #c9a46a;
+    font-size: 12px;
+}
+
+#checkoutForm input,
+#checkoutForm textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    background: #080706;
+    border: 1px solid #55412b;
+    color: white;
+    outline: none;
+}
+
+#checkoutForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#checkoutForm button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 15px;
+    background: #a47c43;
+    color: #080604;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 2px;
+}
+
+.checkout-product {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #55412b;
+    color: #eee;
+}
+
+.checkout-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    color: #c9a46a;
+    font-size: 20px;
+}
+
+@media (max-width: 768px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-container {
+        margin: 30px auto;
+        padding: 15px;
+    }
+
+    .checkout-container h1 {
+        font-size: 30px;
+    }
+}
