@@ -1,13 +1,19 @@
-const cart = JSON.parse(localStorage.getItem("soolaCart")) || [];
+let cart = JSON.parse(localStorage.getItem("soolaCart")) || [];
 
 const checkoutItems = document.getElementById("checkoutItems");
 const checkoutTotal = document.getElementById("checkoutTotal");
+const checkoutForm = document.getElementById("checkoutForm");
 
-let total = 0;
+function displayCheckout() {
+    checkoutItems.innerHTML = "";
+    let total = 0;
 
-if (cart.length === 0) {
-    checkoutItems.innerHTML = "<p>Your bag is empty.</p>";
-} else {
+    if (cart.length === 0) {
+        checkoutItems.innerHTML = "<p>Your bag is empty.</p>";
+        checkoutTotal.textContent = "$0";
+        return;
+    }
+
     cart.forEach(function(item) {
         total += item.price * item.quantity;
 
@@ -18,11 +24,13 @@ if (cart.length === 0) {
             </div>
         `;
     });
+
+    checkoutTotal.textContent = "$" + total;
 }
 
-checkoutTotal.textContent = "$" + total;
+displayCheckout();
 
-document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+checkoutForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     if (cart.length === 0) {
@@ -31,4 +39,12 @@ document.getElementById("checkoutForm").addEventListener("submit", function(even
     }
 
     alert("Thank you! This is a demo order. No payment has been made.");
+
+    // Clear the cart after order confirmation
+    localStorage.removeItem("soolaCart");
+
+    cart = [];
+    displayCheckout();
+
+    checkoutForm.reset();
 });
