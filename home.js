@@ -1,5 +1,5 @@
 let cart = JSON.parse(localStorage.getItem("soolaCart")) || [];
-
+console.iog("cart at page load:",cart);
 const cartButton = document.getElementById("cartButton");
 const closeCart = document.getElementById("closeCart");
 const cartOverlay = document.getElementById("cartOverlay");
