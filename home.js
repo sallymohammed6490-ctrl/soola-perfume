@@ -1,5 +1,5 @@
 let cart = JSON.parse(localStorage.getItem("soolaCart")) || [];
-console.iog("cart at page load:",cart);
+console.log("cart at page load:",cart);
 const cartButton = document.getElementById("cartButton");
 const closeCart = document.getElementById("closeCart");
 const cartOverlay = document.getElementById("cartOverlay");
@@ -8,6 +8,7 @@ const cartCount = document.getElementById("cartCount");
 const cartTotal = document.getElementById("cartTotal");
 
 const cartButtons = document.querySelectorAll(".add-to-cart");
+console.log("Number of add buttons:",cartButtons.length);
 
 // إضافة منتج للسلة
 cartButtons.forEach(function(button) {
