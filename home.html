@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SOOLA Luxury Perfumes">
+    <title>SOOLA | Luxury Perfumes</title>
+    <link rel="stylesheet" href="Css/style.css">
+    <link rel="stylesheet" href="Css/soola-extras.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+
+<body class="home-page">
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <a href="home.html" class="logo">SOOLA<span>.</span></a>
+
+        <nav class="main-nav">
+            <a href="#home">Home</a>
+            <a href="#collection">Collection</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    <div class="header-actions">
+        <a href="#collection" class="header-shop">Discover</a>
+        <button class="cart-button" id="cartButton">
+        BAG (<span id="cartCount">0</span>)
+        </button>
+    </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero-section" id="home">
+
+            <div class="hero-content">
+                <p class="eyebrow">THE ART OF LUXURY</p>
+
+                <h1>
+                    A SCENT<br>
+                    THAT <span>STAYS.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover the essence of elegance.
+                    A fragrance that tells your story
+                    without saying a word.
+                </p>
+
+                <a href="#collection" class="gold-button">
+                    EXPLORE COLLECTION
+                </a>
+            </div>
+
+            <div class="hero-visual">
+                <img
+                    src="images/soola-perfume.png"
+                    alt="SOOLA Luxury Perfume"
+                    class="hero-perfume"
+                >
+            </div>
+
+            <div class="hero-number">01 / SOOLA COLLECTION</div>
+
+        </section>
+
+        <!-- Collection -->
+        <section class="collection-section" id="collection">
+
+            <div class="section-heading">
+                <p class="eyebrow">DISCOVER YOUR SIGNATURE</p>
+                <h2>THE COLLECTION</h2>
+                <span class="gold-line"></span>
+            </div>
+
+            <div class="product-grid">
+
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="images/perfume-1.jpeg" alt="Ruby Essence Perfume">
+                    </div>
+                    <p class="product-category">SIGNATURE FRAGRANCE</p>
+                    <h3>Ruby Essence</h3>
+                    <p class="product-price">$85</p>
+                    <button class="add-to-cart">ADD TO BAG</button>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="images/perfume-2.jpeg" alt="Velvet Rose Perfume">
+                    </div>
+                    <p class="product-category">LUXURY COLLECTION</p>
+                    <h3>Velvet Rose</h3>
+                    <p class="product-price">$95</p>
+                    <button class="add-to-cart">ADD TO BAG</button>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="images/perfume-3.jpeg" alt="Golden Aura Perfume">
+                    </div>
+                    <p class="product-category">EXCLUSIVE EDITION</p>
+                    <h3>Golden Aura</h3>
+                    <p class="product-price">$110</p>
+                    <button class="add-to-cart">ADD TO BAG</button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about-section" id="about">
+            <div class="about-content">
+                <p class="eyebrow">THE SOOLA EXPERIENCE</p>
+                <h2>MORE THAN<br>A FRAGRANCE.</h2>
+
+                <p>
+                    SOOLA is a celebration of elegance,
+                    individuality and timeless beauty.
+                    Every fragrance is an expression
+                    of personality and unforgettable moments.
+                </p>
+            </div>
+
+            <div class="about-decoration">
+                <span>SOOLA</span>
+                <p>TIMELESS ELEGANCE</p>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact-section" id="contact">
+            <p class="eyebrow">YOUR STORY BEGINS HERE</p>
+            <h2>DISCOVER SOOLA</h2>
+            <a href="mailto:hello@soola.com" class="gold-button">
+                CONTACT US
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <a href="home.html" class="logo">SOOLA<span>.</span></a>
+        <p>THE ART OF LUXURY FRAGRANCE</p>
+        <p class="copyright">© 2026 SOOLA. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-panel">
+
+        <div class="cart-header">
+            <h2>YOUR BAG</h2>
+            <button id="closeCart">×</button>
+        </div>
+
+        <div id="cartItems">
+            <p class="empty-cart">Your bag is currently empty.</p>
+        </div>
+
+        <div class="cart-footer">
+            <p>Total: <span id="cartTotal">$0</span></p>
+            <button id="checkoutButton">CONTINUE</button>
+        </div>
+
+    </div>
+</div>
+
+    <script src="js/home.js"></script>
+    <script src="js/soola-extras.js"></script>
+</body>
+</html>
