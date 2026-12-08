@@ -1,4 +1,5 @@
 let cart = JSON.parse(localStorage.getItem("soolaCart")) || [];
+console.log("cart at page load:",cart);
 
 const checkoutItems = document.getElementById("checkoutItems");
 const checkoutTotal = document.getElementById("checkoutTotal");
